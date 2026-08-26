@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 
 class Player(models.Model):
     
@@ -59,6 +60,15 @@ class Match(models.Model):
         else:
             self.winner = "Ничья"
         super().save(*args, **kwargs)
+    
+    def get_status(self):
+        now = timezone.now()
+        if self.end_time and self.end_time < now:
+            return 'finished'
+        elif self.start_time <= now:
+            return 'live'
+        else:
+            return 'future'
     
     class Meta:
         verbose_name = "Матч"

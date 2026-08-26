@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список матчей</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .nav a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav a:hover {
+            background: #0056b3;
+        }
+        .nav a.active {
+            background: #28a745;
+        }
+        .match-list {
+            list-style: none;
+            padding: 0;
+        }
+        .match-item {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .match-item:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .match-teams {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .match-teams a {
+            color: #333;
+            text-decoration: none;
+        }
+        .match-teams a:hover {
+            color: #007bff;
+        }
+        .match-info {
+            color: #666;
+            font-size: 14px;
+        }
+        .match-score {
+            font-size: 20px;
+            font-weight: bold;
+            color: #28a745;
+            min-width: 60px;
+            text-align: center;
+        }
+        .match-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .status-live {
+            background: #ff4444;
+            color: white;
+        }
+        .status-future {
+            background: #ffc107;
+            color: #333;
+        }
+        .status-finished {
+            background: #28a745;
+            color: white;
+        }
+        .no-matches {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏆 Список матчей</h1>
+    
+    <div class="nav">
+        <a href="/matches/" class="active">Все матчи</a>
+        <a href="/matches/live/">Прямые эфиры</a>
+        <a href="/matches/future/">Предстоящие</a>
+    </div>
+
+    {% if matches %}
+        <ul class="match-list">
+            {% for match in matches %}
+                <li class="match-item">
+                    <div>
+                        <div class="match-teams">
+                            <a href="/matches/{{ match.id }}/">
+                                {{ match.team1 }} vs {{ match.team2 }}
+                            </a>
+                        </div>
+                        <div class="match-info">
+                            📍 {{ match.location }} | 
+                            🕐 {{ match.start_time|date:"d.m.Y H:i" }}
+                            {% if match.tournament %}
+                                | 🏆 {{ match.tournament.name }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div class="match-score">
+                            {{ match.score_team1 }} : {{ match.score_team2 }}
+                        </div>
+                        <div>
+                            {% if match.end_time and match.end_time < now %}
+                                <span class="match-status status-finished">✅ Завершен</span>
+                            {% elif match.start_time <= now and match.end_time >= now %}
+                                <span class="match-status status-live">🔴 LIVE</span>
+                            {% else %}
+                                <span class="match-status status-future">⏳ Скоро</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="no-matches">
+            <h2>😔 Матчей не найдено</h2>
+            <p>Добавьте матчи через админку или проверьте фильтры.</p>
+        </div>
+    {% endif %}
+</body>
+</html>

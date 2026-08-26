@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Предстоящие матчи</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #ffc107;
+            text-align: center;
+        }
+        .nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .nav a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav a:hover {
+            background: #0056b3;
+        }
+        .nav a.active {
+            background: #ffc107;
+            color: #333;
+        }
+        .match-list {
+            list-style: none;
+            padding: 0;
+        }
+        .match-item {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #ffc107;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .match-teams {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .match-teams a {
+            color: #333;
+            text-decoration: none;
+        }
+        .match-teams a:hover {
+            color: #ffc107;
+        }
+        .match-info {
+            color: #666;
+            font-size: 14px;
+        }
+        .time-until {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        .no-matches {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>⏳ Предстоящие матчи</h1>
+    
+    <div class="nav">
+        <a href="/matches/">Все матчи</a>
+        <a href="/matches/live/">Прямые эфиры</a>
+        <a href="/matches/future/" class="active">Предстоящие</a>
+    </div>
+
+    {% if matches %}
+        <ul class="match-list">
+            {% for match in matches %}
+                <li class="match-item">
+                    <div>
+                        <div class="match-teams">
+                            <a href="/matches/{{ match.id }}/">
+                                {{ match.team1 }} vs {{ match.team2 }}
+                            </a>
+                        </div>
+                        <div class="match-info">
+                            📍 {{ match.location }} | 
+                            🕐 {{ match.start_time|date:"d.m.Y H:i" }}
+                            {% if match.tournament %}
+                                | 🏆 {{ match.tournament.name }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="time-until">
+                            ⏰ {{ match.start_time|timeuntil }}
+                        </div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="no-matches">
+            <h2>😔 Нет предстоящих матчей</h2>
+            <p>Все матчи уже прошли или скоро начнутся.</p>
+        </div>
+    {% endif %}
+</body>
+</html>
