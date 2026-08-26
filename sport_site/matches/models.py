@@ -15,6 +15,19 @@ class Player(models.Model):
         verbose_name_plural = "Игроки"
 
 
+class SportTournament(models.Model):
+    name = models.CharField(max_length=200, verbose_name="Название турнира")
+    start_date = models.DateField(verbose_name="Дата начала")
+    end_date = models.DateField(verbose_name="Дата окончания")
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = "Турнир"
+        verbose_name_plural = "Турниры"
+
+
 class Match(models.Model):
     
     location = models.CharField(max_length=255, verbose_name="Локация")
@@ -25,6 +38,14 @@ class Match(models.Model):
     score_team1 = models.IntegerField(default=0, verbose_name="Счет команды 1")
     score_team2 = models.IntegerField(default=0, verbose_name="Счет команды 2")
     winner = models.CharField(max_length=100, verbose_name="Победитель", null=True, blank=True)
+    tournament = models.ForeignKey(
+        SportTournament, 
+        on_delete=models.SET_NULL, 
+        null=True, 
+        blank=True, 
+        related_name='matches', 
+        verbose_name="Турнир"
+    )
     
     def __str__(self):
         return f"{self.team1} vs {self.team2} - {self.location}"
