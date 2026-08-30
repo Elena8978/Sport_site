@@ -67,6 +67,13 @@
             color: #666;
             font-size: 14px;
         }
+        .match-info a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .match-info a:hover {
+            text-decoration: underline;
+        }
         .match-score {
             font-size: 20px;
             font-weight: bold;
@@ -108,11 +115,10 @@
         <a href="/matches/" class="active">Все матчи</a>
         <a href="/matches/live/">Прямые эфиры</a>
         <a href="/matches/future/">Предстоящие</a>
+        <a href="/tournaments/">Турниры</a>  <!-- НОВАЯ ССЫЛКА -->
     </div>
 
-    {% if matches %}
         <ul class="match-list">
-            {% for match in matches %}
                 <li class="match-item">
                     <div>
                         <div class="match-teams">
@@ -123,9 +129,7 @@
                         <div class="match-info">
                             📍 {{ match.location }} | 
                             🕐 {{ match.start_time|date:"d.m.Y H:i" }}
-                            {% if match.tournament %}
-                                | 🏆 {{ match.tournament.name }}
-                            {% endif %}
+                                | 🏆 <a href="/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a>
                         </div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 15px;">
@@ -133,23 +137,16 @@
                             {{ match.score_team1 }} : {{ match.score_team2 }}
                         </div>
                         <div>
-                            {% if match.end_time and match.end_time < now %}
                                 <span class="match-status status-finished">✅ Завершен</span>
-                            {% elif match.start_time <= now and match.end_time >= now %}
                                 <span class="match-status status-live">🔴 LIVE</span>
-                            {% else %}
                                 <span class="match-status status-future">⏳ Скоро</span>
-                            {% endif %}
                         </div>
                     </div>
                 </li>
-            {% endfor %}
         </ul>
-    {% else %}
         <div class="no-matches">
             <h2>😔 Матчей не найдено</h2>
             <p>Добавьте матчи через админку или проверьте фильтры.</p>
         </div>
-    {% endif %}
 </body>
 </html>

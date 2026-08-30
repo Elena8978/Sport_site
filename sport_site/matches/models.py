@@ -27,6 +27,9 @@ class SportTournament(models.Model):
     class Meta:
         verbose_name = "Турнир"
         verbose_name_plural = "Турниры"
+    def get_finished_matches_count(self):
+        now = timezone.now()
+        return self.matches.filter(end_time__lt=now).count()
 
 
 class Match(models.Model):

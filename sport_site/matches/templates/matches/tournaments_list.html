@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список турниров</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .nav {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .nav a {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav a:hover {
+            background: #0056b3;
+        }
+        .nav a.active {
+            background: #28a745;
+        }
+        .tournament-list {
+            list-style: none;
+            padding: 0;
+        }
+        .tournament-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        .tournament-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .tournament-item a {
+            text-decoration: none;
+            color: #333;
+        }
+        .tournament-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        .tournament-name:hover {
+            color: #0056b3;
+        }
+        .tournament-info {
+            color: #666;
+            margin-top: 10px;
+        }
+        .tournament-info span {
+            margin-right: 20px;
+        }
+        .matches-count {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .no-tournaments {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>🏆 Список турниров</h1>
+    
+    <div class="nav">
+        <a href="/matches/">Все матчи</a>
+        <a href="/matches/live/">Прямые эфиры</a>
+        <a href="/matches/future/">Предстоящие</a>
+        <a href="/tournaments/" class="active">Турниры</a>
+    </div>
+
+        <ul class="tournament-list">
+                <li class="tournament-item">
+                    <a href="/tournaments/{{ tournament.id }}/">
+                        <div class="tournament-name">{{ tournament.name }}</div>
+                    </a>
+                    <div class="tournament-info">
+                        <span>📅 {{ tournament.start_date|date:"d.m.Y" }} — {{ tournament.end_date|date:"d.m.Y" }}</span>
+                        <span class="matches-count">🏟️ {{ tournament.get_finished_matches_count }} завершено</span>
+                    </div>
+                </li>
+        </ul>
+        <div class="no-tournaments">
+            <h2>😔 Турниров не найдено</h2>
+            <p>Создайте турниры через админку.</p>
+        </div>
+</body>
+</html>

@@ -65,6 +65,13 @@
             color: #666;
             font-size: 14px;
         }
+        .match-info a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .match-info a:hover {
+            text-decoration: underline;
+        }
         .match-score {
             font-size: 24px;
             font-weight: bold;
@@ -101,11 +108,10 @@
         <a href="/matches/">Все матчи</a>
         <a href="/matches/live/" class="active">Прямые эфиры</a>
         <a href="/matches/future/">Предстоящие</a>
+        <a href="/tournaments/">Турниры</a>  <!-- НОВАЯ ССЫЛКА -->
     </div>
 
-    {% if matches %}
         <ul class="match-list">
-            {% for match in matches %}
                 <li class="match-item">
                     <div>
                         <div class="match-teams">
@@ -116,9 +122,7 @@
                         <div class="match-info">
                             📍 {{ match.location }} | 
                             🕐 {{ match.start_time|date:"d.m.Y H:i" }}
-                            {% if match.tournament %}
-                                | 🏆 {{ match.tournament.name }}
-                            {% endif %}
+                                | 🏆 <a href="/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a> 
                         </div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 15px;">
@@ -128,13 +132,10 @@
                         <span class="live-badge">🔴 LIVE</span>
                     </div>
                 </li>
-            {% endfor %}
         </ul>
-    {% else %}
         <div class="no-matches">
             <h2>😔 Нет прямых эфиров</h2>
             <p>Прямые трансляции отсутствуют в данный момент.</p>
         </div>
-    {% endif %}
 </body>
 </html>

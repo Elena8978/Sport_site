@@ -2,6 +2,7 @@ from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
 from django.utils import timezone
 from .models import Match
+from .models import Match, SportTournament
 
 def index(request):
     return HttpResponse("Hello, world. You're at the matches index.")
@@ -28,3 +29,15 @@ def future_matches(request):
         start_time__gt=now   
     ).order_by('start_time')  
     return render(request, 'matches/future_matches.html', {'matches': future_matches})
+
+def tournaments_list(request):
+    tournaments = SportTournament.objects.all().order_by('-start_date')
+    return render(request, 'matches/tournaments_list.html', {'tournaments': tournaments})
+
+def tournament_detail(request, id):
+    tournament = get_object_or_404(SportTournament, id=id)
+    matches = tournament.matches.all().order_by('start_time')
+    return render(request, 'matches/tournament_detail.html', {
+        'tournament': tournament,
+        'matches': matches
+    })

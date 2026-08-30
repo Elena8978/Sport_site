@@ -66,6 +66,13 @@
             color: #666;
             font-size: 14px;
         }
+        .match-info a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .match-info a:hover {
+            text-decoration: underline;
+        }
         .time-until {
             color: #ffc107;
             font-weight: bold;
@@ -86,11 +93,9 @@
         <a href="/matches/">Все матчи</a>
         <a href="/matches/live/">Прямые эфиры</a>
         <a href="/matches/future/" class="active">Предстоящие</a>
+        <a href="/tournaments/">Турниры</a>  
     </div>
-
-    {% if matches %}
         <ul class="match-list">
-            {% for match in matches %}
                 <li class="match-item">
                     <div>
                         <div class="match-teams">
@@ -101,9 +106,7 @@
                         <div class="match-info">
                             📍 {{ match.location }} | 
                             🕐 {{ match.start_time|date:"d.m.Y H:i" }}
-                            {% if match.tournament %}
-                                | 🏆 {{ match.tournament.name }}
-                            {% endif %}
+                                | 🏆 <a href="/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a> 
                         </div>
                     </div>
                     <div style="text-align: right;">
@@ -112,13 +115,10 @@
                         </div>
                     </div>
                 </li>
-            {% endfor %}
         </ul>
-    {% else %}
         <div class="no-matches">
             <h2>😔 Нет предстоящих матчей</h2>
             <p>Все матчи уже прошли или скоро начнутся.</p>
         </div>
-    {% endif %}
 </body>
 </html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ tournament.name }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .nav {
+            margin: 20px 0;
+        }
+        .nav a {
+            display: inline-block;
+            margin: 0 10px 0 0;
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .nav a:hover {
+            background: #0056b3;
+        }
+        .tournament-header {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .tournament-header h1 {
+            margin: 0 0 10px 0;
+            color: #007bff;
+        }
+        .tournament-dates {
+            color: #666;
+            font-size: 16px;
+        }
+        .match-list {
+            list-style: none;
+            padding: 0;
+        }
+        .match-item {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .match-item:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .match-teams {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .match-teams a {
+            color: #333;
+            text-decoration: none;
+        }
+        .match-teams a:hover {
+            color: #007bff;
+        }
+        .match-info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .match-score {
+            font-size: 20px;
+            font-weight: bold;
+            min-width: 60px;
+            text-align: center;
+        }
+        .match-winner {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .no-matches {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            color: #666;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .back-link:hover {
+            background: #5a6268;
+        }
+        .match-status {
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-live {
+            background: #ff4444;
+            color: white;
+        }
+        .status-future {
+            background: #ffc107;
+            color: #333;
+        }
+        .status-finished {
+            background: #28a745;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="nav">
+        <a href="/matches/">Все матчи</a>
+        <a href="/matches/live/">Прямые эфиры</a>
+        <a href="/matches/future/">Предстоящие</a>
+        <a href="/tournaments/">Турниры</a>
+    </div>
+
+    <div class="tournament-header">
+        <h1>🏆 {{ tournament.name }}</h1>
+        <div class="tournament-dates">
+            📅 {{ tournament.start_date|date:"d.m.Y" }} — {{ tournament.end_date|date:"d.m.Y" }}
+        </div>
+    </div>
+
+    <h2>📋 Матчи турнира ({{ matches|length }})</h2>
+
+        <ul class="match-list">
+                <li class="match-item">
+                    <div>
+                        <div class="match-teams">
+                            <a href="/matches/{{ match.id }}/">
+                                {{ match.team1 }} vs {{ match.team2 }}
+                            </a>
+                        </div>
+                        <div class="match-info">
+                            🕐 {{ match.start_time|date:"d.m.Y H:i" }} 
+                                — {{ match.end_time|date:"H:i" }}
+                            | 📍 {{ match.location }}
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="match-score">
+                            {{ match.score_team1 }} : {{ match.score_team2 }}
+                        </div>
+                            <div class="match-winner">🏆 {{ match.winner }}</div>
+                        <div>
+                                <span class="match-status status-live">🔴 LIVE</span>
+                                <span class="match-status status-finished">✅ Завершен</span>
+                                <span class="match-status status-future">⏳ Скоро</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        <div class="no-matches">
+            <h2>😔 В этом турнире нет матчей</h2>
+            <p>Добавьте матчи через админку.</p>
+        </div>
+
+    <a href="/tournaments/" class="back-link">← Назад к списку турниров</a>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Матч: {{ match.team1.name }} vs {{ match.team2.name }}</title>
+    <title>Матч: {{ match.team1 }} vs {{ match.team2 }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -11,6 +11,22 @@
             margin: 0 auto;
             padding: 20px;
             background-color: #f5f5f5;
+        }
+        .nav {
+            margin-bottom: 20px;
+        }
+        .nav a {
+            display: inline-block;
+            margin: 0 5px;
+            padding: 8px 16px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .nav a:hover {
+            background: #0056b3;
         }
         .match-card {
             background: white;
@@ -42,12 +58,29 @@
             background: #e8f4f8;
             border-radius: 5px;
         }
+        .winner-info {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 5px;
+            border-left: 4px solid #4caf50;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
         .tournament-info {
             margin-top: 20px;
             padding: 15px;
             background: #fff3e0;
             border-radius: 5px;
             border-left: 4px solid #ff9800;
+        }
+        .tournament-info a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .tournament-info a:hover {
+            text-decoration: underline;
         }
         .back-link {
             display: inline-block;
@@ -64,27 +97,35 @@
     </style>
 </head>
 <body>
+    <div class="nav">
+        <a href="/matches/">Все матчи</a>
+        <a href="/matches/live/">Прямые эфиры</a>
+        <a href="/matches/future/">Предстоящие</a>
+        <a href="/tournaments/">Турниры</a>
+    </div>
+
     <div class="match-card">
-        <h1 class="match-title">{{ match.team1.name }} vs {{ match.team2.name }}</h1>
+        <h1 class="match-title">{{ match.team1 }} vs {{ match.team2 }}</h1>
         
         <div class="match-info">
-            <p><strong>Вид спорта:</strong> {{ match.sport.name }}</p>
-            <p><strong>Дата и время:</strong> {{ match.match_date|date:"d.m.Y H:i" }}</p>
+            <p><strong>Локация:</strong> {{ match.location }}</p>
+            <p><strong>Время начала:</strong> {{ match.start_time|date:"d.m.Y H:i" }}</p>
+                <p><strong>Время окончания:</strong> {{ match.end_time|date:"d.m.Y H:i" }}</p>
         </div>
 
         <div class="score">
-            <span>{{ match.team1.name }}</span>
+            <span>{{ match.team1 }}</span>
             <span style="margin: 0 20px;">{{ match.score_team1 }} : {{ match.score_team2 }}</span>
-            <span>{{ match.team2.name }}</span>
+            <span>{{ match.team2 }}</span>
         </div>
-
-        
-        <div class="tournament-info">
-            <h3>🏆 Турнир</h3>
-            <p><strong>Название:</strong> {{ match.tournament.name }}</p>
-            <p><strong>Даты проведения:</strong> {{ match.tournament.start_date|date:"d.m.Y" }} — {{ match.tournament.end_date|date:"d.m.Y" }}</p>
-        </div>
-        
+            <div class="winner-info">
+                🏆 Победитель: {{ match.winner }}
+            </div>
+            <div class="tournament-info">
+                <h3>🏆 Турнир</h3>
+                <p><strong>Название:</strong> <a href="/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a></p>  <!-- ССЫЛКА НА ТУРНИР -->
+                <p><strong>Даты проведения:</strong> {{ match.tournament.start_date|date:"d.m.Y" }} — {{ match.tournament.end_date|date:"d.m.Y" }}</p>
+            </div>
 
         <a href="/matches/" class="back-link">← Назад к списку матчей</a>
     </div>
