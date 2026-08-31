@@ -45,6 +45,22 @@
             color: #666;
             font-size: 16px;
         }
+        .header-actions {
+            text-align: right;
+            margin-top: 10px;
+        }
+        .btn-edit {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #ffc107;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        .btn-edit:hover {
+            background: #e0a800;
+        }
         .match-list {
             list-style: none;
             padding: 0;
@@ -95,16 +111,21 @@
             border-radius: 8px;
             color: #666;
         }
-        .back-link {
-            display: inline-block;
+        .actions {
             margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-back {
+            display: inline-block;
             padding: 10px 20px;
             background: #6c757d;
             color: white;
             text-decoration: none;
             border-radius: 5px;
         }
-        .back-link:hover {
+        .btn-back:hover {
             background: #5a6268;
         }
         .match-status {
@@ -140,6 +161,9 @@
         <div class="tournament-dates">
             📅 {{ tournament.start_date|date:"d.m.Y" }} — {{ tournament.end_date|date:"d.m.Y" }}
         </div>
+        <div class="header-actions">
+            <a href="/tournaments/edit/{{ tournament.id }}/" class="btn-edit">✏️ Редактировать турнир</a>
+        </div>
     </div>
 
     <h2>📋 Матчи турнира ({{ matches|length }})</h2>
@@ -170,12 +194,14 @@
                         </div>
                     </div>
                 </li>
-            </ul>
+        </ul>
         <div class="no-matches">
             <h2>😔 В этом турнире нет матчей</h2>
-            <p>Добавьте матчи через админку.</p>
+            <p>Добавьте матчи через админку или на странице создания матча.</p>
         </div>
 
-    <a href="/tournaments/" class="back-link">← Назад к списку турниров</a>
+    <div class="actions">
+        <a href="/tournaments/" class="btn-back">← Назад к списку турниров</a>
+    </div>
 </body>
 </html>

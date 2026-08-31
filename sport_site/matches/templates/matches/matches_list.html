@@ -35,6 +35,21 @@
         .nav a.active {
             background: #28a745;
         }
+        .header-actions {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .btn-create {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn-create:hover {
+            background: #218838;
+        }
         .match-list {
             list-style: none;
             padding: 0;
@@ -115,7 +130,11 @@
         <a href="/matches/" class="active">Все матчи</a>
         <a href="/matches/live/">Прямые эфиры</a>
         <a href="/matches/future/">Предстоящие</a>
-        <a href="/tournaments/">Турниры</a>  <!-- НОВАЯ ССЫЛКА -->
+        <a href="/tournaments/">Турниры</a>
+    </div>
+
+    <div class="header-actions">
+        <a href="/matches/create/" class="btn-create">➕ Создать матч</a>
     </div>
 
         <ul class="match-list">
@@ -130,6 +149,7 @@
                             📍 {{ match.location }} | 
                             🕐 {{ match.start_time|date:"d.m.Y H:i" }}
                                 | 🏆 <a href="/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a>
+                            
                         </div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 15px;">
@@ -143,10 +163,10 @@
                         </div>
                     </div>
                 </li>
-        </ul>
+            </ul>
         <div class="no-matches">
             <h2>😔 Матчей не найдено</h2>
-            <p>Добавьте матчи через админку или проверьте фильтры.</p>
+            <p>Добавьте матчи через админку или нажмите "Создать матч".</p>
         </div>
 </body>
 </html>

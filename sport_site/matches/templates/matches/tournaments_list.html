@@ -35,6 +35,21 @@
         .nav a.active {
             background: #28a745;
         }
+        .header-actions {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .btn-create {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn-create:hover {
+            background: #218838;
+        }
         .tournament-list {
             list-style: none;
             padding: 0;
@@ -97,6 +112,10 @@
         <a href="/tournaments/" class="active">Турниры</a>
     </div>
 
+    <div class="header-actions">
+        <a href="/tournaments/create/" class="btn-create">➕ Создать турнир</a>
+    </div>
+
         <ul class="tournament-list">
                 <li class="tournament-item">
                     <a href="/tournaments/{{ tournament.id }}/">
@@ -110,7 +129,7 @@
         </ul>
         <div class="no-tournaments">
             <h2>😔 Турниров не найдено</h2>
-            <p>Создайте турниры через админку.</p>
+            <p>Создайте турниры через админку или нажмите "Создать турнир".</p>
         </div>
 </body>
 </html>

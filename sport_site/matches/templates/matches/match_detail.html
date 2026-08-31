@@ -82,16 +82,32 @@
         .tournament-info a:hover {
             text-decoration: underline;
         }
-        .back-link {
-            display: inline-block;
+        .actions {
             margin-top: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .btn-edit {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #ffc107;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        .btn-edit:hover {
+            background: #e0a800;
+        }
+        .btn-back {
+            display: inline-block;
             padding: 10px 20px;
             background: #007bff;
             color: white;
             text-decoration: none;
             border-radius: 5px;
         }
-        .back-link:hover {
+        .btn-back:hover {
             background: #0056b3;
         }
     </style>
@@ -118,16 +134,21 @@
             <span style="margin: 0 20px;">{{ match.score_team1 }} : {{ match.score_team2 }}</span>
             <span>{{ match.team2 }}</span>
         </div>
+
             <div class="winner-info">
                 🏆 Победитель: {{ match.winner }}
             </div>
+        
             <div class="tournament-info">
                 <h3>🏆 Турнир</h3>
-                <p><strong>Название:</strong> <a href="/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a></p>  <!-- ССЫЛКА НА ТУРНИР -->
+                <p><strong>Название:</strong> <a href="/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a></p>
                 <p><strong>Даты проведения:</strong> {{ match.tournament.start_date|date:"d.m.Y" }} — {{ match.tournament.end_date|date:"d.m.Y" }}</p>
             </div>
 
-        <a href="/matches/" class="back-link">← Назад к списку матчей</a>
+        <div class="actions">
+            <a href="/matches/edit/{{ match.id }}/" class="btn-edit">✏️ Редактировать матч</a>
+            <a href="/matches/" class="btn-back">← Назад к списку матчей</a>
+        </div>
     </div>
 </body>
 </html>
