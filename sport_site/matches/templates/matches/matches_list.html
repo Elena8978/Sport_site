@@ -50,6 +50,18 @@
         .btn-create:hover {
             background: #218838;
         }
+        .btn-admin {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #ffc107;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-left: 10px;
+        }
+        .btn-admin:hover {
+            background: #e0a800;
+        }
         .match-list {
             list-style: none;
             padding: 0;
@@ -114,6 +126,36 @@
             background: #28a745;
             color: white;
         }
+        .admin-actions {
+            display: flex;
+            gap: 5px;
+        }
+        .admin-actions a {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            text-decoration: none;
+            color: white;
+        }
+        .admin-actions .view-btn {
+            background: #007bff;
+        }
+        .admin-actions .view-btn:hover {
+            background: #0056b3;
+        }
+        .admin-actions .edit-btn {
+            background: #ffc107;
+            color: #333;
+        }
+        .admin-actions .edit-btn:hover {
+            background: #e0a800;
+        }
+        .admin-actions .delete-btn {
+            background: #dc3545;
+        }
+        .admin-actions .delete-btn:hover {
+            background: #c82333;
+        }
         .no-matches {
             text-align: center;
             padding: 40px;
@@ -121,9 +163,51 @@
             border-radius: 8px;
             color: #666;
         }
+        .messages {
+            margin-bottom: 20px;
+        }
+        .message {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .user-info {
+            text-align: right;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .user-info a {
+            color: #007bff;
+            text-decoration: none;
+        }
+        .user-info a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
+        <div class="messages">
+                <div class="message {{ message.tags }}">{{ message }}</div>
+        </div>
+
+    <div class="user-info">
+            👋 Привет, {{ user.username }} 
+                (Админ)
+            | <a href="/admin/logout/">Выйти</a>
+            <a href="/admin/login/">Войти как админ</a>
+    </div>
+
     <h1>🏆 Список матчей</h1>
     
     <div class="nav">
@@ -134,7 +218,8 @@
     </div>
 
     <div class="header-actions">
-        <a href="/matches/create/" class="btn-create">➕ Создать матч</a>
+            <a href="/matches/create/" class="btn-create">➕ Создать матч</a>
+            <a href="/admin/matches/match/" class="btn-admin">⚙️ Админка</a>
     </div>
 
         <ul class="match-list">
@@ -149,7 +234,6 @@
                             📍 {{ match.location }} | 
                             🕐 {{ match.start_time|date:"d.m.Y H:i" }}
                                 | 🏆 <a href="/tournaments/{{ match.tournament.id }}/">{{ match.tournament.name }}</a>
-                            
                         </div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 15px;">
@@ -161,9 +245,13 @@
                                 <span class="match-status status-live">🔴 LIVE</span>
                                 <span class="match-status status-future">⏳ Скоро</span>
                         </div>
-                    </div>
+                            <div class="admin-actions">
+                                <a href="/matches/{{ match.id }}/" class="view-btn" title="Просмотр">👁️</a>
+                                <a href="/matches/edit/{{ match.id }}/" class="edit-btn" title="Редактировать">✏️</a>
+                                <a href="/matches/delete/{{ match.id }}/" class="delete-btn" title="Удалить">🗑️</a>
+                            </div>
                 </li>
-            </ul>
+        </ul>
         <div class="no-matches">
             <h2>😔 Матчей не найдено</h2>
             <p>Добавьте матчи через админку или нажмите "Создать матч".</p>

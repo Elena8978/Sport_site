@@ -1,7 +1,8 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseForbidden
 from django.utils import timezone
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required, user_passes_test
 from .models import Match, SportTournament
 from .forms import MatchForm, TournamentForm
 
@@ -43,7 +44,13 @@ def tournament_detail(request, id):
         'matches': matches
     })
 
+def is_admin(user):
+    """Проверка, является ли пользователь администратором"""
+    return user.is_authenticated and user.is_staff
 
+
+@login_required
+@user_passes_test(is_admin)
 def match_create(request):
     if request.method == 'POST':
         form = MatchForm(request.POST)
@@ -56,6 +63,8 @@ def match_create(request):
     
     return render(request, 'matches/match_form.html', {'form': form, 'action': 'create'})
 
+@login_required
+@user_passes_test(is_admin)
 def match_edit(request, id):
     match = get_object_or_404(Match, id=id)
     
@@ -70,6 +79,21 @@ def match_edit(request, id):
     
     return render(request, 'matches/match_form.html', {'form': form, 'action': 'edit', 'match': match})
 
+@login_required
+@user_passes_test(is_admin)
+def match_delete(request, id):
+    match = get_object_or_404(Match, id=id)
+    match_title = f"{match.team1} vs {match.team2}"
+    
+    if request.method == 'POST':
+        match.delete()
+        messages.success(request, f'Матч "{match_title}" успешно удален!')
+        return redirect('matches_list')
+    
+    return render(request, 'matches/match_confirm_delete.html', {'match': match})
+
+@login_required
+@user_passes_test(is_admin)
 def tournament_create(request):
     if request.method == 'POST':
         form = TournamentForm(request.POST)
@@ -82,6 +106,8 @@ def tournament_create(request):
     
     return render(request, 'matches/tournament_form.html', {'form': form, 'action': 'create'})
 
+@login_required
+@user_passes_test(is_admin)
 def tournament_edit(request, id):
     tournament = get_object_or_404(SportTournament, id=id)
     
@@ -95,3 +121,16 @@ def tournament_edit(request, id):
         form = TournamentForm(instance=tournament)
     
     return render(request, 'matches/tournament_form.html', {'form': form, 'action': 'edit', 'tournament': tournament})
+
+@login_required
+@user_passes_test(is_admin)
+def tournament_delete(request, id):
+    tournament = get_object_or_404(SportTournament, id=id)
+    tournament_name = tournament.name
+    
+    if request.method == 'POST':
+        tournament.delete()
+        messages.success(request, f'Турнир "{tournament_name}" успешно удален!')
+        return redirect('tournaments_list')
+    
+    return render(request, 'matches/tournament_confirm_delete.html', {'tournament': tournament})
